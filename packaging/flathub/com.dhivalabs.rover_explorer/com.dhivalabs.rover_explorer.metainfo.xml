@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.dhivalabs.rover_explorer</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Rover Explorer</name>
+  <summary>Browse and search files with a companion dog</summary>
+  <description>
+    <p>Rover Explorer is a file manager styled after the classic Windows XP Luna interface, with an animated search-companion dog and an indexed filename search that returns ranked results on every keystroke across hundreds of thousands of files.</p>
+    <ul>
+      <li>Familiar explorer shell with a menu bar, address bar, task pane and folder tree</li>
+      <li>Instant indexed search with filters for folders, pictures, music, videos and documents</li>
+      <li>Cut, copy, paste, rename, delete, drag and drop and multi-select</li>
+      <li>Details and icons views, sortable columns and hidden-file toggle</li>
+      <li>Properties and Folder Options dialogs and keyboard shortcuts</li>
+    </ul>
+    <p>As a file manager, Rover Explorer needs access to the whole file system so it can browse any folder and keep its search index.</p>
+  </description>
+  <launchable type="desktop-id">com.dhivalabs.rover_explorer.desktop</launchable>
+  <provides>
+    <binary>rover-explorer</binary>
+  </provides>
+  <url type="homepage">https://github.com/Dhiva-Labs/rover_explorer</url>
+  <url type="bugtracker">https://github.com/Dhiva-Labs/rover_explorer/issues</url>
+  <url type="vcs-browser">https://github.com/Dhiva-Labs/rover_explorer</url>
+  <url type="help">https://learn.dhivalabs.com/apps/rover-explorer/</url>
+  <developer id="com.dhivalabs">
+    <name>Dhiva Labs</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#d6dff8</color>
+    <color type="primary" scheme_preference="dark">#1b3d8f</color>
+  </branding>
+  <categories>
+    <category>System</category>
+    <category>FileTools</category>
+  </categories>
+  <keywords>
+    <keyword>files</keyword>
+    <keyword>file manager</keyword>
+    <keyword>explorer</keyword>
+    <keyword>search</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <!-- TODO before submission: add <screenshots> with public https image URLs;
+       no public screenshots exist yet. -->
+  <releases>
+    <release version="1.0.0" date="2026-07-22">
+      <url type="details">https://github.com/Dhiva-Labs/rover_explorer/releases/tag/v1.0.0</url>
+      <description>
+        <p>First public release.</p>
+        <ul>
+          <li>Windows XP Luna-style explorer shell with task pane and folder tree</li>
+          <li>Animated Search Companion dog</li>
+          <li>Instant indexed filename search with type filters</li>
+          <li>File management: open, cut, copy, paste, rename, delete, new folder, drag and drop</li>
+          <li>Properties, Folder Options and About dialogs, plus keyboard shortcuts</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

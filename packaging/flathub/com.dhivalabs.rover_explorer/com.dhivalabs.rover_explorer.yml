@@ -1,0 +1,66 @@
+# Flathub manifest for Rover Explorer.
+#
+# Repackages the prebuilt Flutter bundle published on the GitHub release
+# (rover-explorer-<v>-linux-x64.tar.gz, built by .github/workflows/release.yml
+# from `flutter build linux --release`), the same binary every other package
+# ships. The desktop file, icon and licence come from the matching tag's
+# source archive. Only an x86_64 bundle is published for v1.0.0, so the app
+# is limited to x86_64 (see flathub.json).
+id: com.dhivalabs.rover_explorer
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: rover-explorer
+finish-args:
+  # GTK needs a display socket; fallback-x11 covers X11-only desktops.
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  # GPU acceleration for Flutter's renderer.
+  - --device=dri
+  # Rover Explorer is a file manager: it browses, copies, moves, renames and
+  # deletes files anywhere by path (/, home, /media, /mnt, /run/media) and
+  # keeps a background filename index of the whole file system for its
+  # instant search. The FileChooser/Documents portals only grant per-file or
+  # per-folder access chosen in a dialog, which cannot back a file manager's
+  # tree view or a system-wide index, so host access is required.
+  - --filesystem=host
+  # The search companion's bark (played with the runtime's pw-play/paplay).
+  - --socket=pulseaudio
+modules:
+  - name: rover-explorer
+    buildsystem: simple
+    build-options:
+      # Stripping the Flutter AOT snapshot (libapp.so) leaves an app that
+      # cannot start.
+      no-debuginfo: true
+      strip: false
+    sources:
+      - type: archive
+        only-arches:
+          - x86_64
+        url: https://github.com/Dhiva-Labs/rover_explorer/releases/download/v1.0.0/rover-explorer-1.0.0-linux-x64.tar.gz
+        sha256: c75f982323dcf10ea59b2b8f69507226686ac12af2f1a2a04cc97ec51850cfa2
+        dest: bundle
+        strip-components: 0
+      - type: archive
+        url: https://github.com/Dhiva-Labs/rover_explorer/archive/refs/tags/v1.0.0.tar.gz
+        sha256: 79ae1cd76d0e22801f7c3f96b9ff1d12f76fe2818c38d15f6ed269666f043127
+        dest: src
+      - type: file
+        path: com.dhivalabs.rover_explorer.metainfo.xml
+    build-commands:
+      # Flutter finds lib/ and data/ next to its executable. Files open
+      # through the runtime's xdg-open, which hands them to the OpenURI portal.
+      - install -d /app/lib && cp -a bundle /app/lib/rover-explorer
+      - install -d /app/bin && ln -s ../lib/rover-explorer/rover_explorer /app/bin/rover-explorer
+      - install -Dm644 src/packaging/linux/rover-explorer.desktop /app/share/applications/com.dhivalabs.rover_explorer.desktop
+      # The GTK runner sets prgname/application-id to the app ID.
+      - desktop-file-edit --set-icon=com.dhivalabs.rover_explorer --set-key=Exec
+        --set-value='rover-explorer %U' --set-key=StartupWMClass --set-value=com.dhivalabs.rover_explorer
+        --set-key=Categories --set-value='System;FileTools;FileManager;'
+        /app/share/applications/com.dhivalabs.rover_explorer.desktop
+      - install -Dm644 src/assets/icons/rover-explorer-512.png /app/share/icons/hicolor/512x512/apps/com.dhivalabs.rover_explorer.png
+      - install -Dm644 src/assets/icons/rover-explorer.png /app/share/icons/hicolor/256x256/apps/com.dhivalabs.rover_explorer.png
+      - install -Dm644 src/LICENSE /app/share/licenses/com.dhivalabs.rover_explorer/LICENSE
+      - install -Dm644 com.dhivalabs.rover_explorer.metainfo.xml /app/share/metainfo/com.dhivalabs.rover_explorer.metainfo.xml
